@@ -1,7 +1,7 @@
 {
   "name": "家庭智能账本",
   "short_name": "家庭账本",
-  "description": "夫妻共享 AI 识图极速记账本",
+  "description": "家庭共享 AI 识图极速记账本",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
