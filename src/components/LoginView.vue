@@ -2,7 +2,6 @@
 import { ref } from 'vue'
 import type { Recorder } from '@shared/types'
 import { useAuth } from '@/stores/auth'
-import { KeyRound } from 'lucide-vue-next'
 
 const { state, loginWithPasscode } = useAuth()
 
@@ -22,32 +21,29 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="min-h-dvh flex flex-col justify-center px-6 py-10 bg-gradient-to-b from-emerald-50/70 via-slate-50 to-slate-100">
+  <div class="min-h-dvh flex flex-col justify-center px-5 py-10 bg-gradient-to-b from-emerald-50/60 via-[#f7f8fa] to-[#f2f4f7]">
     <div class="w-full max-w-sm mx-auto">
-      <div class="text-center mb-8">
+      <div class="text-center mb-7">
         <img
           src="/icon-180.png"
           alt="家庭智能账本"
-          class="w-20 h-20 mx-auto mb-4 rounded-[22px] shadow-lg shadow-rose-200/70 object-cover border-2 border-white"
+          class="w-20 h-20 mx-auto mb-3.5 rounded-[4px] shadow-md object-cover border-2 border-white"
         />
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">家庭智能账本</h1>
-        <p class="text-sm text-slate-500 mt-1.5">首次打开选择身份并验证口令，后续永久免登</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">家庭智能账本</h1>
+        <p class="text-xs text-slate-500 mt-1">首次打开选择身份并验证口令，后续永久免登</p>
       </div>
 
-      <form
-        class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-5"
-        @submit.prevent="handleSubmit"
-      >
-        <div>
-          <label class="block text-xs font-medium text-slate-500 mb-2.5">你是哪位？</label>
+      <van-form @submit="handleSubmit" class="space-y-4">
+        <div class="bg-white rounded-[4px] p-4 shadow-xs">
+          <div class="text-xs font-medium text-slate-500 mb-3">你是哪位？</div>
           <div class="grid grid-cols-2 gap-3">
             <button
               type="button"
-              class="flex flex-col items-center justify-center py-4 rounded-2xl border-2 transition-all active:scale-[0.98]"
+              class="flex flex-col items-center justify-center py-4 rounded-[4px] border-2 transition-all active:scale-[0.98]"
               :class="
                 selectedRole === 'husband'
-                  ? 'border-emerald-500 bg-emerald-50/70 text-emerald-800 shadow-xs'
-                  : 'border-slate-100 bg-slate-50/60 text-slate-600'
+                  ? 'border-emerald-600 bg-emerald-50/70 text-emerald-800'
+                  : 'border-slate-100 bg-slate-50 text-slate-600'
               "
               @click="selectedRole = 'husband'"
             >
@@ -57,11 +53,11 @@ async function handleSubmit() {
 
             <button
               type="button"
-              class="flex flex-col items-center justify-center py-4 rounded-2xl border-2 transition-all active:scale-[0.98]"
+              class="flex flex-col items-center justify-center py-4 rounded-[4px] border-2 transition-all active:scale-[0.98]"
               :class="
                 selectedRole === 'wife'
-                  ? 'border-emerald-500 bg-emerald-50/70 text-emerald-800 shadow-xs'
-                  : 'border-slate-100 bg-slate-50/60 text-slate-600'
+                  ? 'border-emerald-600 bg-emerald-50/70 text-emerald-800'
+                  : 'border-slate-100 bg-slate-50 text-slate-600'
               "
               @click="selectedRole = 'wife'"
             >
@@ -71,32 +67,41 @@ async function handleSubmit() {
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-500 mb-2">家庭口令</label>
-          <div class="relative">
-            <KeyRound class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              v-model="passcode"
-              type="password"
-              autocomplete="current-password"
-              placeholder="输入家庭约定口令"
-              class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
-            />
-          </div>
+        <van-cell-group inset class="shadow-xs">
+          <van-field
+            v-model="passcode"
+            type="password"
+            name="passcode"
+            label="家庭口令"
+            left-icon="lock"
+            placeholder="请输入家庭约定口令"
+            clearable
+            autocomplete="current-password"
+          />
+        </van-cell-group>
+
+        <van-notice-bar
+          v-if="state.error"
+          color="#e11d48"
+          background="#fff1f2"
+          left-icon="warning-o"
+          :text="state.error"
+          class="rounded-[4px]!"
+        />
+
+        <div class="pt-1">
+          <van-button
+            block
+            type="primary"
+            native-type="submit"
+            :loading="submitting"
+            loading-text="验证中..."
+            size="large"
+          >
+            进入家庭账本
+          </van-button>
         </div>
-
-        <p v-if="state.error" class="text-xs text-rose-600 bg-rose-50 px-3 py-2 rounded-xl">
-          {{ state.error }}
-        </p>
-
-        <button
-          type="submit"
-          :disabled="submitting"
-          class="w-full py-3.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm shadow-sm shadow-emerald-200 active:scale-[0.99] transition disabled:opacity-50"
-        >
-          {{ submitting ? '验证中...' : '进入家庭账本' }}
-        </button>
-      </form>
+      </van-form>
     </div>
   </div>
 </template>

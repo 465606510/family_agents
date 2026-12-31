@@ -1,8 +1,37 @@
 @import "tailwindcss";
 
+:root:root {
+  --van-primary-color: #059669;
+  --van-success-color: #10b981;
+  --van-danger-color: #e11d48;
+  --van-warning-color: #d97706;
+  --van-background: #f5f6f8;
+  --van-nav-bar-background: rgba(255, 255, 255, 0.96);
+  --van-nav-bar-title-font-size: 16px;
+  --van-tabbar-item-active-color: #059669;
+  --van-tabs-bottom-bar-color: #059669;
+  --van-tabs-card-height: 36px;
+  --van-button-primary-background: #059669;
+  --van-button-primary-border-color: #059669;
+
+  /* 统一 4px 利落小圆角 */
+  --van-radius-sm: 2px;
+  --van-radius-md: 4px;
+  --van-radius-lg: 4px;
+  --van-cell-group-inset-radius: 4px;
+  --van-cell-group-inset-padding: 0;
+  --van-button-radius: 4px;
+  --van-button-round-radius: 4px;
+  --van-dialog-radius: 4px;
+  --van-popup-round-radius: 4px;
+  --van-tag-radius: 4px;
+  --van-tag-round-radius: 4px;
+}
+
 @layer base {
   html,
   body {
+    background-color: #f5f6f8;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
@@ -10,12 +39,27 @@
   }
 }
 
-.safe-top {
-  padding-top: max(env(safe-area-inset-top), 0.75rem);
+/* 修复 Vant Uploader 默认 inline-block 导致不居中不满宽的问题 */
+.full-uploader,
+.full-uploader .van-uploader__wrapper,
+.full-uploader .van-uploader__input-wrapper {
+  display: block !important;
+  width: 100% !important;
 }
 
-.safe-bottom {
-  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+/* 让 Vant 卡片式 Tabs 与下方卡片左右严格对齐，无多余 16px 缩进 */
+.aligned-card-tabs .van-tabs__nav--card {
+  margin: 0 !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  border-color: #d1fae5 !important;
+  background-color: #ffffff;
+}
+
+.aligned-card-tabs .van-tab--card {
+  border-right-color: #d1fae5 !important;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .no-scrollbar::-webkit-scrollbar {
