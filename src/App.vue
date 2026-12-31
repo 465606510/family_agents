@@ -55,9 +55,11 @@ onMounted(() => {
   <!-- 初始化加载 -->
   <div v-if="authState.initializing" class="min-h-dvh flex items-center justify-center bg-slate-50">
     <div class="text-center">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-600 text-white text-2xl font-bold flex items-center justify-center animate-pulse">
-        ¥
-      </div>
+      <img
+        src="/icon-180.png"
+        alt="家庭智能账本"
+        class="w-14 h-14 mx-auto rounded-2xl shadow-md object-cover animate-pulse"
+      />
       <p class="text-xs text-slate-400 mt-3">正在连接家庭账本...</p>
     </div>
   </div>
@@ -71,9 +73,11 @@ onMounted(() => {
     <header class="sticky top-0 z-30 bg-slate-50/90 backdrop-blur-md border-b border-slate-200/60 safe-top">
       <div class="max-w-lg mx-auto px-4 pb-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-sm font-bold flex items-center justify-center">
-            ¥
-          </span>
+          <img
+            src="/icon-180.png"
+            alt="家庭智能账本"
+            class="w-7 h-7 rounded-lg object-cover shadow-xs"
+          />
           <h1 class="text-base font-bold text-slate-900">家庭智能账本</h1>
         </div>
         <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
