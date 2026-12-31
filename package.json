@@ -1,0 +1,31 @@
+{
+  "name": "family-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "夫妻家庭智能记账本（Vue 3 PWA + Cloudflare Pages Functions + D1 + Gemini 识图）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit && tsc -p tsconfig.functions.json --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply family_ledger_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply family_ledger_db --remote",
+    "cf:dev": "wrangler pages dev --proxy 5173 -- npm run dev",
+    "cf:preview": "npm run build && wrangler pages dev dist"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.511.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250501.0",
+    "@tailwindcss/vite": "^4.1.5",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "tailwindcss": "^4.1.5",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vue-tsc": "^2.2.10",
+    "wrangler": "^4.14.1"
+  }
+}

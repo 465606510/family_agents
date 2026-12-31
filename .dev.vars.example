@@ -1,0 +1,14 @@
+# 复制本文件为 .dev.vars 后填入真实值（.dev.vars 已加入 .gitignore，不会提交到 Git）
+
+# Google AI Studio 免费申请的 Gemini API Key: https://aistudio.google.com/apikey
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# 可选：默认 gemini-2.5-flash，也可改为 gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-2.5-flash
+
+# 夫妻双方专属 Token（建议用长随机字符串，同时用于 iOS 快捷指令和 API 鉴权）
+HUSBAND_TOKEN=replace_with_long_random_husband_token
+WIFE_TOKEN=replace_with_long_random_wife_token
+
+# 网页端首次登录的家庭共享口令（例如纪念日，配合界面选择“老公/媳妇”登录）
+FAMILY_PASSCODE=123456
