@@ -47,7 +47,11 @@ async function handleSubmit() {
               "
               @click="selectedRole = 'husband'"
             >
-              <span class="text-3xl mb-1.5">👨</span>
+              <img
+                src="/avatar-husband.png"
+                alt="我是老公"
+                class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-xs mb-2"
+              />
               <span class="text-sm font-semibold">我是老公</span>
             </button>
 
@@ -61,7 +65,11 @@ async function handleSubmit() {
               "
               @click="selectedRole = 'wife'"
             >
-              <span class="text-3xl mb-1.5">👩</span>
+              <img
+                src="/avatar-wife.png"
+                alt="我是媳妇"
+                class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-xs mb-2"
+              />
               <span class="text-sm font-semibold">我是媳妇</span>
             </button>
           </div>

@@ -345,9 +345,9 @@ async function submitManual(force = false) {
         <div class="bg-white rounded-[4px] p-3.5 border border-slate-200/70 space-y-3">
           <div>
             <div class="text-xs font-medium text-slate-500 mb-2">费用归属</div>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <van-button
-                v-for="own in (['shared', 'personal', 'internal'] as Ownership[])"
+                v-for="own in (['shared', 'personal'] as Ownership[])"
                 :key="own"
                 size="small"
                 :type="manualForm.ownership === own ? 'primary' : 'default'"
@@ -385,14 +385,20 @@ async function submitManual(force = false) {
                   :type="manualForm.recorder === 'husband' ? 'primary' : 'default'"
                   @click="manualForm.recorder = 'husband'"
                 >
-                  👨 老公
+                  <span class="inline-flex items-center gap-1">
+                    <img src="/avatar-husband.png" alt="老公" class="w-4 h-4 rounded-full object-cover" />
+                    老公
+                  </span>
                 </van-button>
                 <van-button
                   size="mini"
                   :type="manualForm.recorder === 'wife' ? 'danger' : 'default'"
                   @click="manualForm.recorder = 'wife'"
                 >
-                  👩 媳妇
+                  <span class="inline-flex items-center gap-1">
+                    <img src="/avatar-wife.png" alt="媳妇" class="w-4 h-4 rounded-full object-cover" />
+                    媳妇
+                  </span>
                 </van-button>
               </div>
             </template>
@@ -423,7 +429,6 @@ async function submitManual(force = false) {
             input-align="right"
           />
           <van-cell
-            v-if="manualForm.ownership !== 'internal'"
             title="记住商户归类习惯"
             center
           >

@@ -21,7 +21,7 @@ const emit = defineEmits<{
   (e: 'changed'): void
 }>()
 
-type FilterMode = 'all' | 'review' | 'shared' | 'personal' | 'internal'
+type FilterMode = 'all' | 'review' | 'shared' | 'personal'
 
 const filter = ref<FilterMode>('all')
 const loading = ref(false)
@@ -133,7 +133,6 @@ const groupedByDay = computed(() => {
           />
           <van-tab name="shared" title="共同" />
           <van-tab name="personal" title="个人" />
-          <van-tab name="internal" title="内部转账" />
         </van-tabs>
       </div>
 

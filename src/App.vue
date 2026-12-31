@@ -90,15 +90,19 @@ onMounted(() => {
         <button
           type="button"
           :title="`当前身份：${authState.session.label}（点击切换）`"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-base border shadow-xs active:scale-95 transition"
+          class="w-8 h-8 rounded-full overflow-hidden border-2 shadow-xs active:scale-95 transition shrink-0"
           :class="
             authState.session.recorder === 'wife'
-              ? 'bg-rose-50 border-rose-200/80'
-              : 'bg-emerald-50 border-emerald-200/80'
+              ? 'border-rose-300'
+              : 'border-emerald-400'
           "
           @click="handleAvatarClick"
         >
-          {{ authState.session.recorder === 'wife' ? '👩' : '👨' }}
+          <img
+            :src="authState.session.recorder === 'wife' ? '/avatar-wife.png' : '/avatar-husband.png'"
+            :alt="authState.session.label"
+            class="w-full h-full object-cover"
+          />
         </button>
       </template>
     </van-nav-bar>

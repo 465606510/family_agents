@@ -72,11 +72,8 @@ watch(
       <template v-if="summary">
         <!-- 总支出主卡片 -->
         <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-[4px] p-5 shadow-sm">
-          <div class="flex items-center justify-between text-xs text-emerald-100">
-            <span>本月家庭总支出（{{ summary.txCount }} 笔）</span>
-            <span v-if="summary.internalAmount > 0">
-              已过滤内部转账 ¥{{ formatCurrency(summary.internalAmount) }}
-            </span>
+          <div class="text-xs text-emerald-100">
+            本月家庭总支出（{{ summary.txCount }} 笔）
           </div>
           <div class="text-3xl font-bold mt-2 tracking-tight tabular-nums">
             ¥{{ formatCurrency(summary.totalAmount) }}
@@ -100,15 +97,19 @@ watch(
 
         <!-- 成员支出 -->
         <div class="bg-white rounded-[4px] p-4 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-bold text-slate-900">成员支出</span>
-            <van-tag plain type="default">不含内部转账</van-tag>
-          </div>
+          <div class="text-sm font-bold text-slate-900">成员支出</div>
 
           <div class="grid grid-cols-2 gap-3">
             <div class="rounded-[4px] bg-emerald-50/70 p-3">
-              <div class="text-xs font-semibold text-emerald-900">👨 老公支出</div>
-              <div class="text-lg font-bold text-slate-900 mt-1 tabular-nums">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
+                <img
+                  src="/avatar-husband.png"
+                  alt="老公"
+                  class="w-5 h-5 rounded-full object-cover border border-white shadow-xs"
+                />
+                <span>老公支出</span>
+              </div>
+              <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">
                 ¥{{ formatCurrency(summary.byRecorder.husband.total) }}
               </div>
               <div class="text-[11px] text-slate-500 mt-1">
@@ -117,8 +118,15 @@ watch(
             </div>
 
             <div class="rounded-[4px] bg-rose-50/70 p-3">
-              <div class="text-xs font-semibold text-rose-900">👩 媳妇支出</div>
-              <div class="text-lg font-bold text-slate-900 mt-1 tabular-nums">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-rose-900">
+                <img
+                  src="/avatar-wife.png"
+                  alt="媳妇"
+                  class="w-5 h-5 rounded-full object-cover border border-white shadow-xs"
+                />
+                <span>媳妇支出</span>
+              </div>
+              <div class="text-lg font-bold text-slate-900 mt-1.5 tabular-nums">
                 ¥{{ formatCurrency(summary.byRecorder.wife.total) }}
               </div>
               <div class="text-[11px] text-slate-500 mt-1">
