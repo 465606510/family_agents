@@ -5,5 +5,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "family_ledger_db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "27b5f94b-f94d-4948-a00e-ba3a269afd22"
 migrations_dir = "migrations"
