@@ -27,7 +27,7 @@
 | 前端（`src/`） | Vue 3 + Vite + TypeScript + Vant 4 + Tailwind CSS (PWA) | iPhone Safari「添加到主屏幕」即可类原生全屏运行 |
 | 后端（`functions/`） | Cloudflare Pages Functions (TypeScript) | 前后端同仓托管，基于 V8 Isolate 零冷启动、永不休眠 |
 | 数据库（`migrations/`） | Cloudflare D1 (SQLite) | 免费 5GB、永不休眠、标准 SQL |
-| AI 引擎 | Google AI Studio 免费层 Gemini REST API | 默认 `gemini-2.5-flash`，强制 JSON Schema 结构化输出 |
+| AI 引擎 | Google AI Studio 免费层 Gemini REST API | 默认 `gemini-3.5-flash-lite`，强制 JSON Schema 结构化输出 |
 | 移动端入口 | iOS 快捷指令 + 轻点背面两下 | 免上架 App Store |
 
 ---

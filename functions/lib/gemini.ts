@@ -161,7 +161,7 @@ async function callGemini(
   }
 
   const beijingNow = getBeijingNowString()
-  const model = (env.GEMINI_MODEL || 'gemini-2.5-flash').trim()
+  const model = (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim()
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY.trim())}`
 
   const payload = {
